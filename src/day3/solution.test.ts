@@ -2,8 +2,8 @@ import { test, expect } from "bun:test";
 import {
   findAllVerticesInRow,
   findNextVertex,
-  findPotentialSecondVertices,
-  findNumberOfSquaresInGrid,
+  findAllPotentialSecondVertices,
+  findAllSquaresInGrid,
 } from "./solution";
 
 test("find index of next vertex in row", () => {
@@ -23,96 +23,50 @@ test("find indices of all vertices in a row", () => {
   ).toEqual([0, 4]);
 });
 
-test("find potential second vertices given known grid data", () => {
-  expect(findPotentialSecondVertices([4], 0, 0, 5)).toEqual([4]);
-  expect(findPotentialSecondVertices([3], 3, 1, 5)).toEqual([]);
-  expect(findPotentialSecondVertices([2, 3], 3, 1, 5)).toEqual([2]);
+test("find potential second vertices at any angle from a given point", () => {
+  expect(
+    findAllPotentialSecondVertices({ x: 1, y: 0 }, [
+      [false, true, false, false, false],
+      [false, false, false, false, true],
+      [false, false, false, false, false],
+      [true, false, false, false, false],
+      [false, false, false, true, false],
+    ]),
+  ).toEqual([
+    { x: 4, y: 1 },
+    { x: 3, y: 4 },
+  ]);
 });
 
-test("part 1 findNumberOfSquaresInGrid", () => {
+test("find all squares from any given angle from any given point", () => {
   expect(
-    findNumberOfSquaresInGrid([
+    findAllSquaresInGrid([
       [true, false, false, false, true],
       [false, false, false, false, false],
       [false, false, false, false, false],
       [false, false, false, false, false],
       [true, false, false, false, true],
-    ]),
+    ]).part2,
   ).toBe(1);
   expect(
-    findNumberOfSquaresInGrid([
-      [false, true, false, false, true],
+    findAllSquaresInGrid([
+      [false, true, false, false, false],
+      [false, false, false, false, true],
       [false, false, false, false, false],
-      [false, false, false, false, false],
-      [false, true, false, false, true],
-      [false, false, false, false, false],
-    ]),
-  ).toBe(1);
-  expect(
-    findNumberOfSquaresInGrid([
-      [false, false, false, false, false],
-      [false, false, false, false, false],
-      [false, true, true, false, false],
-      [false, true, true, false, false],
-      [false, false, false, false, false],
-    ]),
+      [true, false, false, false, false],
+      [false, false, false, true, false],
+    ]).part2,
   ).toBe(1);
 
   expect(
-    findNumberOfSquaresInGrid([
-      [true, false, false, true],
-      [false, true, true, false],
-      [false, true, true, false],
-      [true, false, false, true],
-    ]),
-  ).toBe(2);
-  expect(
-    findNumberOfSquaresInGrid([
-      [true, false, false, false, true],
-      [false, false, false, false, false],
-      [false, false, true, false, true],
-      [false, false, false, false, false],
-      [true, false, true, false, true],
-    ]),
-  ).toBe(2);
-  expect(
-    findNumberOfSquaresInGrid([
-      [true, false, false, false, true, false, false],
+    findAllSquaresInGrid([
+      [true, false, false, true, false, false, true],
       [false, false, false, false, false, false, false],
-      [false, false, true, false, false, false, true],
       [false, false, false, false, false, false, false],
-      [true, false, false, false, true, false, false],
+      [true, false, false, true, false, false, true],
       [false, false, false, false, false, false, false],
-      [false, false, true, false, false, false, true],
-    ]),
-  ).toBe(2);
-  expect(
-    findNumberOfSquaresInGrid([
-      [false, true, true, false, false],
-      [false, true, true, false, true],
-      [false, false, false, false, false],
-      [true, false, true, true, false],
-      [false, false, true, true, false],
-    ]),
-  ).toBe(2);
-
-  expect(
-    findNumberOfSquaresInGrid([
-      [true, false, true, false, true],
-      [false, false, false, false, false],
-      [true, false, true, false, true],
-      [false, false, false, false, false],
-      [true, false, true, false, true],
-    ]),
-  ).toBe(5);
-
-  expect(
-    findNumberOfSquaresInGrid([
-      [true, true, true, true, true],
-      [true, true, true, true, true],
-      [true, true, true, true, true],
-      [true, true, true, true, true],
-      [true, true, true, true, true],
-    ]),
-  ).toBe(30);
+      [false, false, false, false, false, false, false],
+      [true, false, false, true, false, false, true],
+    ]).part2,
+  ).toBe(6);
 });
